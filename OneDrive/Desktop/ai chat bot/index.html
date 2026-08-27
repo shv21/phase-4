@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini AI Assistant</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- App Header -->
+        <header class="app-header">
+            <div class="brand">
+                <div class="brand-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10H12V2z"/><path d="M12 12L2.5 4.5"/><path d="M12 12v10"/></svg>
+                </div>
+                <div class="brand-info">
+                    <h1>Gemini AI Assistant</h1>
+                    <span class="status-badge"><span class="status-dot"></span> Online &bull; Gemini 2.5 Flash</span>
+                </div>
+            </div>
+            <button id="clearChat" class="icon-btn" title="Clear Chat">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                <span>Clear</span>
+            </button>
+        </header>
+
+        <!-- Main Chat Container -->
+        <main class="chat-container">
+            <div class="outputBox" id="outputBox">
+                <!-- Welcome Screen Cards (hidden when chatting) -->
+                <div id="welcomeScreen" class="welcome-screen">
+                    <div class="welcome-badge">AI Powered Workspace</div>
+                    <h2>How can I help you today?</h2>
+                    <p class="welcome-subtitle">Ask questions, summarize text, or spark creative ideas instantly.</p>
+                    
+                    <div class="suggestion-grid">
+                        <button class="suggestion-card" data-prompt="Explain quantum computing in simple terms for a beginner.">
+                            <span class="card-icon">💡</span>
+                            <div class="card-text">
+                                <strong>Explain a Concept</strong>
+                                <span>Quantum computing simplified</span>
+                            </div>
+                        </button>
+                        <button class="suggestion-card" data-prompt="Give me 5 creative ideas for a tech startup in 2026.">
+                            <span class="card-icon">🚀</span>
+                            <div class="card-text">
+                                <strong>Idea Spark</strong>
+                                <span>Tech startup concepts</span>
+                            </div>
+                        </button>
+                        <button class="suggestion-card" data-prompt="Write a concise definition and key benefits of Artificial Intelligence.">
+                            <span class="card-icon">📖</span>
+                            <div class="card-text">
+                                <strong>Definition Finder</strong>
+                                <span>Key definitions & terms</span>
+                            </div>
+                        </button>
+                        <button class="suggestion-card" data-prompt="Summarize the importance of clean code and UI design principles.">
+                            <span class="card-icon">📝</span>
+                            <div class="card-text">
+                                <strong>Summarize Content</strong>
+                                <span>Core software & UI rules</span>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Toast / Error Notification -->
+            <div id="errorBox" class="error-toast"></div>
+
+            <!-- Input Dock -->
+            <div class="input-dock">
+                <!-- Preset Action Chips -->
+                <div class="action-chips">
+                    <button class="chip btn" id="summarize">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                        <span>Definition Finder</span>
+                    </button>
+                    <button class="chip btn" id="idea">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8.5 14.5A6 6 0 1 1 15.5 14.5M12 18v3M9 21h6"/></svg>
+                        <span>Idea Spark</span>
+                    </button>
+                </div>
+
+                <!-- Input Box Container -->
+                <div class="inputCon">
+                    <input id="inputBox" type="text" placeholder="Ask anything or paste text to analyze..." maxlength="500" autocomplete="off">
+                    <button id="ask" title="Send Message">
+                        <span class="btn-text">Ask Me Anything</span>
+                        <svg class="send-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                    </button>
+                </div>
+
+                <!-- Dock Footer -->
+                <div class="dock-footer">
+                    <span class="hint-text">Press <strong>Enter</strong> to send</span>
+                    <span id="charCount" class="char-count">0 / 500</span>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
